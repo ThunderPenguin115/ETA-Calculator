@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="box">
+        <h1>ETA Calculator</h1>
+
+        <label for="distance">Enter distance (miles)</label>
+        <input type="number" id="distance" placeholder="Example: 4" />
+
+        <label for="speed">Enter speed (mph):</label>
+        <input type="number" id="speed" placeholder="Example: 30" />
+
+        <button onclick="calculateETA()">Calculate ETA</button>
+
+        <div id="result">ETA will appear here</div>
+    </div>
+    <script>
+        function calculateETA() {
+            const distance = Number(document.getElementById("distance").value);
+            const speed = Number(document.getElementById("speed").value);
+            const result = document.getElementById("result");
+
+            if (distance <= 0 || speed <= 0) {
+                result.textContent = "Please enter valid numbers.";
+                return;
+            }
+
+            const travelHours = distance / speed;
+            const travelMinutes = travelHours * 60;
+
+            const now = new Date();
+            const eta = new Date(now.getTime() + travelMinutes * 60 * 1000);
+
+            result.innerHTML = 
+            "Travel Time: " + Math.round(travelMinutes) + "minutes<br>" +
+            "Arrival Time: " + eta.toLocaleTimeString();
+        }
+    </script>
+</body>
+</html>
